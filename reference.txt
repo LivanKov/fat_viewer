@@ -1,0 +1,5 @@
+|Dir1
+ |-Dir4
+  |-File1.txt
+  |-File2.txt
+|Dir2
