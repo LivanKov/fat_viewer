@@ -32,6 +32,7 @@ void printLabel(int fd) {
     FAT_ENTRY * entries = readFAT(fd, boot);
     printf("%d\n", entries[0]);
     printf("%d\n", entries[1]);
+
 }
 
 FAT_ENTRY *readFAT(int fd, struct boot_sector *boot) {
