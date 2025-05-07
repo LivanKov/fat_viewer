@@ -25,13 +25,14 @@ void printLabel(int fd) {
     char* label = malloc(12);
     struct boot_sector* boot = malloc(512);
     fs_read(fd, 0, boot, 512);
-    strcpy(label, boot->label);
-    //null terminate the string
+    memcpy(label, boot->label, 11);
+    // null terminate the string
     label[11] = '\0';
     printf("The Label of the given FAT16 file system is: \"%.11s\"\n", label);
-    FAT_ENTRY * entries = readFAT(fd, boot);
-    printf("%d\n", entries[0]);
-    printf("%d\n", entries[1]);
+    uint16_t sector_size = GET_UNALIGNED_W(boot->sector_size);
+    printf("Sector size: %d\n", sector_size);
+    free(boot);
+    free(label);
 }
 
 FAT_ENTRY *readFAT(int fd, struct boot_sector *boot) {
